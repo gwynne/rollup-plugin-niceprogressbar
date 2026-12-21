@@ -24,6 +24,7 @@ function commonPrefix(...paths: string[]): string {
   return base.length === 0 ? "/" : base.join(path.sep);
 }
 
+/** @internal */
 export function guessRootDir(inputs: string[]): string {
   let commonBase = commonPrefix(...inputs);
 

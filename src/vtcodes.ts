@@ -4,6 +4,7 @@ function replaceAllMany(str: string, patterns: ([string | RegExp, Replacement])[
   return patterns.reduce((output, [pattern, replacement]) => output.replaceAll(pattern, replacement as Parameters<typeof String.prototype["replaceAll"]>[1]), str);
 }
 
+/** @internal */
 export function vt(strs: TemplateStringsArray, ...args: unknown[]): string {
   return replaceAllMany(JSON.parse(`"${String.raw(strs, ...args)}"`) as string, [
     [/(?<!\\)(?:\\\\)*\{\{csi (.+?)\}\}/ig,           "\x1b[$1"],
