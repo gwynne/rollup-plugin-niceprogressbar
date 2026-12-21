@@ -6,13 +6,17 @@
     "moduleResolution": "nodenext",
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "esModuleInterop": true,
     "declaration": true,
     "types": ["node"],
     "strict": true,
     "noErrorTruncation": true,
     "noImplicitThis": true,
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "isolatedDeclarations": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist",
+    "declarationDir": "./dist",
+    "stripInternal": true,
   },
-  "include": ["src/**/*", "tests/**/*"]
+  "include": ["rollup.config.ts", "src/**/*", "tests/**/*"]
 }
